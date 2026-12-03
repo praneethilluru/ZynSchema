@@ -1,9 +1,9 @@
-<div align="center">
+ <div align="center">
   <img width="64" alt="ZynSchema logo" src="./public/logo.svg" />
   <h1>ZynSchema</h1>
   <p><strong>Client-side visual database ER diagramming and multi-dialect SQL DDL studio</strong></p>
   <p>
-    <a href="https://github.com/praneethilluru/ZynSchema"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License" /></a>
+    <a href="https://github.com/praneethilluru/ZynSchema"><img src="https://img.shields.io/badge/License-GPL--3.0-blue.svg" alt="License" /></a>
     <a href="https://github.com/praneethilluru/ZynSchema"><img src="https://img.shields.io/badge/100%25-Client--Side-brightgreen.svg" alt="100% Client-Side" /></a>
     <a href="https://github.com/praneethilluru/ZynSchema"><img src="https://img.shields.io/badge/Storage-IndexedDB-orange.svg" alt="Storage" /></a>
   </p>
@@ -48,6 +48,59 @@
 ### Local Development
 
 1. **Clone the repository:**
+
    ```bash
-   git clone [https://github.com/praneethilluru/ZynSchema.git](https://github.com/praneethilluru/ZynSchema.git)
+   git clone https://github.com/praneethilluru/ZynSchema.git
    cd ZynSchema
+   ```
+
+2. **Install dependencies:**
+
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server:**
+
+   ```bash
+   npm run dev
+   ```
+
+4. Open the local URL shown in your terminal (typically `http://localhost:5173`) in your browser.
+
+---
+
+## Production Build & Deployment
+
+Build the static bundle for production:
+
+```bash
+npm install
+npm run build
+```
+
+Because ZynSchema runs entirely on the client side, you can deploy the generated `dist/` directory to any static hosting provider such as **Vercel**, **Cloudflare Pages**, **Netlify**, or **GitHub Pages** with zero server configuration.
+
+---
+
+## Privacy & Local-First Architecture
+
+All schema modeling, SQL parsing, validation, and export generation execute locally within your browser. Your database designs are stored directly in your browser's **IndexedDB** and never leave your device unless you explicitly export or share them.
+
+---
+
+## Contributing
+
+Contributions, bug reports, and feature requests are welcome!
+
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feature/your-feature`).
+3. Commit your changes (`git commit -m "Add your feature"`).
+4. Push to the branch (`git push origin feature/your-feature`).
+5. Open a Pull Request.
+
+---
+
+## Author
+
+Built by **Praneeth Reddy Illuru** • [github.com/praneethilluru/ZynSchema](https://github.com/praneethilluru/ZynSchema)
