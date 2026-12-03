@@ -1,0 +1,80 @@
+export const diagram = {
+  tables: [
+    {
+      id: 0,
+      name: "users",
+      x: 78,
+      y: 38,
+      fields: [
+        { name: "id", type: "BIGINT", primary: true },
+        { name: "full_name", type: "VARCHAR" },
+        { name: "email", type: "VARCHAR" },
+        { name: "role", type: "ENUM" },
+      ],
+      color: "#4F46E5",
+    },
+    {
+      id: 1,
+      name: "orders",
+      x: 78,
+      y: 238,
+      fields: [
+        { name: "id", type: "BIGINT", primary: true },
+        { name: "user_id", type: "BIGINT", fk: true },
+        { name: "status", type: "ENUM" },
+        { name: "total_amount", type: "DECIMAL" },
+        { name: "created_at", type: "TIMESTAMP" },
+      ],
+      color: "#06B6D4",
+    },
+    {
+      id: 2,
+      name: "order_items",
+      x: 618,
+      y: 256,
+      fields: [
+        { name: "id", type: "BIGINT", primary: true },
+        { name: "order_id", type: "BIGINT", fk: true },
+        { name: "product_id", type: "BIGINT", fk: true },
+        { name: "quantity", type: "INT" },
+      ],
+      color: "#6366F1",
+    },
+    {
+      id: 3,
+      name: "products",
+      x: 618,
+      y: 44,
+      fields: [
+        { name: "id", type: "BIGINT", primary: true },
+        { name: "sku", type: "VARCHAR" },
+        { name: "unit_price", type: "DECIMAL" },
+        { name: "in_stock", type: "BOOLEAN" },
+      ],
+      color: "#0EA5E9",
+    },
+  ],
+  relationships: [
+    {
+      startTableId: 1,
+      startFieldId: 1,
+      endTableId: 0,
+      endFieldId: 0,
+      cardinality: "many_to_one",
+    },
+    {
+      startTableId: 2,
+      startFieldId: 1,
+      endTableId: 1,
+      endFieldId: 0,
+      cardinality: "many_to_one",
+    },
+    {
+      startTableId: 2,
+      startFieldId: 2,
+      endTableId: 3,
+      endFieldId: 0,
+      cardinality: "many_to_one",
+    },
+  ],
+};

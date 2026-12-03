@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+@config '../tailwind.config.js';
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+@layer base {
+  /*
+   * Workaround to allow proper bottom positioning for fixed
+   * elements in mobile browsers with collapsing url bars:
+   * https://stackoverflow.com/a/17555766/1137077
+   */
+  :root,
+  html,
+  body {
+    @apply h-full min-h-full;
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, sans-serif;
+    --semi-color-primary: #4f46e5;
+    --semi-color-primary-hover: #4338ca;
+    --semi-color-primary-active: #3730a3;
+    --semi-color-primary-light-default: rgba(79, 70, 229, 0.12);
+    --semi-color-primary-light-hover: rgba(79, 70, 229, 0.18);
+    --semi-color-primary-light-active: rgba(79, 70, 229, 0.24);
+  }
+  body[theme-mode="dark"] {
+    --semi-color-primary: #6366f1;
+    --semi-color-primary-hover: #4f46e5;
+    --semi-color-primary-active: #4338ca;
+    --semi-color-primary-light-default: rgba(99, 102, 241, 0.18);
+    --semi-color-primary-light-hover: rgba(99, 102, 241, 0.26);
+    --semi-color-primary-light-active: rgba(99, 102, 241, 0.34);
+  }
+  #root {
+    @apply h-full min-h-full;
+  }
+}
+
+.semi-form-vertical .semi-form-field {
+  margin: 0;
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  overflow: hidden;
+}
+
+.semi-card .semi-collapse-item {
+  border: none !important;
+}
+
+.semi-button.semi-button-light {
+  background-color: rgba(var(--semi-grey-1), 1);
+}
+
+.semi-button.semi-button-light:hover {
+  background-color: rgba(var(--semi-grey-2), 1);
+}
+
+.semi-button.semi-button-primary:not(.semi-button-light):not(
+    .semi-button-borderless
+  ) {
+  background-color: #4f46e5;
+}
+
+.semi-button.semi-button-primary:not(.semi-button-light):not(
+    .semi-button-borderless
+  ):hover {
+  background-color: #4338ca;
+}
+
+.semi-steps-item-content,
+.semi-steps-item-title {
+  width: 100% !important;
+}
+
+.semi-spin-wrapper {
+  color: inherit;
+}
+
+:disabled {
+  /* inherit Semi's cursor style for disabled elements */
+  cursor: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  opacity: 0;
+}
+
+::-webkit-scrollbar-corner {
+  opacity: 0;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(var(--semi-grey-2), 1);
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(var(--semi-grey-3), 1);
+}
+
+.menu::-webkit-scrollbar-thumb {
+  background-color: rgba(var(--semi-grey-4), 1);
+}
+
+.theme {
+  color: var(--semi-color-text-1);
+  background-color: var(--semi-color-bg-0);
+}
+
+.sidesheet-theme {
+  color: var(--semi-color-text-1);
+  background-color: var(--semi-color-bg-2);
+}
+
+.popover-theme {
+  color: var(--semi-color-text-1);
+  background-color: var(--semi-color-bg-3);
+}
+
+.card-theme {
+  color: var(--semi-color-text-1);
+  background-color: rgba(var(--semi-grey-0), 1);
+}
+
+.toolbar-theme {
+  background-color: rgba(var(--semi-grey-1), 0.7);
+}
+
+.segmented-bg {
+  background-color: var(--semi-color-bg-3);
+}
+
+.segmented-item {
+  color: var(--semi-color-text-1);
+}
+
+.segmented-item-active {
+  background-color: var(--semi-color-bg-2);
+  color: #4f46e5;
+}
+body[theme-mode="dark"] .segmented-item-active {
+  color: #06b6d4;
+}
+
+.hover-1:hover {
+  background-color: rgba(var(--semi-grey-1), 1);
+}
+
+.bg-semi-grey-2 {
+  background-color: rgba(var(--semi-grey-2), 1);
+}
+
+.hover-2:hover {
+  background-color: rgba(var(--semi-grey-2), 1);
+}
+
+.text-color {
+  color: var(--semi-color-text-1);
+}
+
+.border-color {
+  border-color: rgba(var(--semi-grey-9), 0.08);
+}
+
+.table-border {
+  border-color: rgba(var(--semi-grey-2), 1);
+}
+
+.bg-dots {
+  background-color: white;
+  opacity: 0.8;
+  background-image: radial-gradient(rgb(118, 118, 209) 1px, white 1px);
+  background-size: 20px 20px;
+}
+
+.sliding-vertical span {
+  animation: top-to-bottom 9s linear infinite 0s;
+  -ms-animation: top-to-bottom 9s linear infinite 0s;
+  -webkit-animation: top-to-bottom 9s linear infinite 0s;
+  opacity: 0;
+  overflow: hidden;
+  position: absolute;
+}
+
+.sliding-vertical span:nth-child(2) {
+  animation-delay: 3s;
+  -ms-animation-delay: 3s;
+  -webkit-animation-delay: 3s;
+}
+.sliding-vertical span:nth-child(3) {
+  animation-delay: 6s;
+  -ms-animation-delay: 6s;
+  -webkit-animation-delay: 6s;
+}
+
+@keyframes top-to-bottom {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+  30% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  80% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dash-right {
+  100% {
+    stroke-dashoffset: -20;
+  }
+}
+
+.relationship-path {
+  stroke: grey;
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: butt;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+  pointer-events: stroke;
+}
+
+.group:hover .relationship-path {
+  stroke: #06b6d4;
+  stroke-width: 5.5;
+  stroke-dasharray: 12 8;
+  filter: drop-shadow(0 0 6px rgba(79, 70, 229, 0.45));
+  animation: dash-right 1s linear infinite;
+}
+
+.zyn-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+}
+
+.zyn-display {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+@keyframes zyn-connector-pulse {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(44px);
+    opacity: 0;
+  }
+}
+
+.zyn-connector-signal {
+  animation: zyn-connector-pulse 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes zyn-gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.zyn-animated-gradient-text {
+  background: linear-gradient(90deg, #4f46e5, #0284c7, #06b6d4, #4f46e5);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: zyn-gradient-shift 7s ease infinite;
+}
+
+.zyn-animated-gradient-bg {
+  background: linear-gradient(95deg, #4f46e5, #0284c7, #06b6d4);
+  background-size: 180% 180%;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-position 0.3s ease;
+}
+
+.zyn-animated-gradient-bg:hover {
+  background-position: 100% 50%;
+}
+
+.zyn-hero-dots {
+  background-image: radial-gradient(rgba(99, 152, 191, 0.42) 1.15px, transparent 1.15px);
+  background-size: 22px 22px;
+}
+
+body[theme-mode="dark"] .zyn-hero-dots {
+  background-image: radial-gradient(rgba(56, 189, 248, 0.22) 1.15px, transparent 1.15px);
+}
