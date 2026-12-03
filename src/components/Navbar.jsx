@@ -34,7 +34,7 @@ export default function Navbar({ theme = "light", onToggleTheme }) {
   });
 
   useEffect(() => {
-    const sections = ["dialects", "features"];
+    const sections = ["dialects", "features", "about"];
     const onScroll = () => {
       const scrollPos = window.scrollY + 180;
       let current = null;
@@ -59,6 +59,7 @@ export default function Navbar({ theme = "light", onToggleTheme }) {
   const navItems = [
     { id: "features", label: "Features", type: "scroll" },
     { id: "dialects", label: "SQL Dialects", type: "scroll" },
+    { id: "about", label: "About", type: "scroll" },
     { id: "templates", label: "Templates", type: "link", to: "/templates" },
     {
       id: "github",
@@ -272,6 +273,13 @@ export default function Navbar({ theme = "light", onToggleTheme }) {
             onClick={() => scrollToSection("dialects")}
           >
             SQL Dialects
+          </button>
+          <button
+            type="button"
+            className="text-left hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-md p-3 text-base font-medium"
+            onClick={() => scrollToSection("about")}
+          >
+            About
           </button>
           <Link
             to="/templates"

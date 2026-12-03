@@ -801,7 +801,134 @@ export default function LandingPage() {
 
       <BlueprintConnector dark={dark} />
 
-      {/* Section 4: Bottom CTA Rail Box */}
+      {/* Section 4: About ZynSchema */}
+      <FadeIn duration={0.6} y={20}>
+        <section id="about" className="max-w-[1160px] mx-auto px-6 sm:px-4">
+          <div
+            className={`rounded-2xl border p-10 md:p-6 sm:p-4 ${
+              dark
+                ? "bg-slate-900/50 border-slate-800"
+                : "bg-white border-zinc-200"
+            }`}
+          >
+            <div className="grid grid-cols-12 md:grid-cols-1 gap-8 items-center">
+              <div className="col-span-7 md:col-span-1">
+                <div className="flex items-center gap-2 text-xs zyn-mono uppercase tracking-widest text-[#4F46E5] dark:text-cyan-400">
+                  <span className="h-2 w-2 rounded-full bg-[#4F46E5] dark:bg-cyan-400" />
+                  ABOUT ZYNSCHEMA
+                </div>
+                <h2 className="zyn-display mt-3 text-4xl sm:text-2xl font-bold leading-[1.12]">
+                  Open-source schema design,
+                  <br />
+                  <span className="zyn-animated-gradient-text">
+                    built for speed and privacy.
+                  </span>
+                </h2>
+                <p
+                  className={`mt-4 text-sm leading-relaxed ${
+                    dark ? "text-slate-400" : "text-zinc-600"
+                  }`}
+                >
+                  <strong>ZynSchema</strong> is a client-side entity-relationship
+                  diagramming studio and multi-dialect SQL DDL generator
+                  developed by <strong>Praneeth Reddy Illuru</strong>. It gives
+                  engineers, students, and database architects an instant visual
+                  workspace to model tables, foreign keys, views, and indexes
+                  without accounts, cloud lock-in, or credential exposure.
+                </p>
+                <p
+                  className={`mt-3 text-sm leading-relaxed ${
+                    dark ? "text-slate-400" : "text-zinc-600"
+                  }`}
+                >
+                  Every diagram persists locally in IndexedDB with full
+                  undo/redo history, real-time schema health auditing, and
+                  one-click codegen for PostgreSQL, MySQL, SQLite, MariaDB, SQL
+                  Server, Prisma, TypeScript, and DBML.
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <span
+                    className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs zyn-mono ${
+                      dark
+                        ? "bg-slate-950 border-slate-800 text-slate-300"
+                        : "bg-zinc-50 border-zinc-200 text-zinc-700"
+                    }`}
+                  >
+                    <i className="bi bi-person-badge text-[#4F46E5] dark:text-cyan-400" />
+                    Author: Praneeth Reddy Illuru
+                  </span>
+                  <a
+                    href={socials.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs zyn-mono transition-colors ${
+                      dark
+                        ? "bg-slate-950 border-slate-800 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300"
+                        : "bg-zinc-50 border-zinc-200 text-zinc-700 hover:border-indigo-300 hover:text-[#4F46E5]"
+                    }`}
+                  >
+                    <i className="bi bi-github" />
+                    praneethilluru/ZynSchema
+                  </a>
+                </div>
+              </div>
+
+              <div className="col-span-5 md:col-span-1">
+                <div
+                  className={`rounded-xl border overflow-hidden ${
+                    dark
+                      ? "bg-slate-950 border-slate-800"
+                      : "bg-zinc-50/70 border-zinc-200"
+                  }`}
+                >
+                  <div
+                    className={`px-4 py-2.5 border-b flex items-center justify-between text-[11px] zyn-mono ${
+                      dark
+                        ? "border-slate-800 bg-slate-900 text-slate-400"
+                        : "border-zinc-200 bg-white text-zinc-500"
+                    }`}
+                  >
+                    <span>zynschema.spec.json</span>
+                    <span className="text-emerald-500 font-semibold">
+                      local-first
+                    </span>
+                  </div>
+                  <div className="p-4 space-y-2.5 text-xs zyn-mono">
+                    {[
+                      ["Runtime", "100% Browser-Native (React + Vite)"],
+                      ["Storage", "IndexedDB (Dexie) + Undo/Redo"],
+                      ["SQL Engines", "PostgreSQL, MySQL, SQLite, MariaDB, MSSQL"],
+                      ["Codegen", "SQL DDL, Prisma, TypeScript, DBML"],
+                      ["Diagnostics", "Schema Health Score & Strict Audit"],
+                      ["Maintainer", "Praneeth Reddy Illuru"],
+                    ].map(([k, v]) => (
+                      <div
+                        key={k}
+                        className={`flex items-start justify-between gap-4 pb-2 border-b last:border-b-0 last:pb-0 ${
+                          dark ? "border-slate-800/80" : "border-zinc-200/70"
+                        }`}
+                      >
+                        <span className="text-zinc-400 shrink-0">{k}</span>
+                        <span
+                          className={`text-right font-medium ${
+                            dark ? "text-slate-200" : "text-zinc-800"
+                          }`}
+                        >
+                          {v}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </FadeIn>
+
+      <BlueprintConnector dark={dark} />
+
+      {/* Section 5: Bottom CTA Rail Box */}
       <FadeIn duration={0.6} y={20}>
         <section className="max-w-[1160px] mx-auto px-6 sm:px-4">
           <div
